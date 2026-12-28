@@ -139,8 +139,8 @@ export const GameHud: React.FC<GameHudProps> = ({
           </button>
 
           {gameState.rules.freeParkingJackpot && (
-            <div className="hud-chip glass" style={{ color: '#fde68a' }}>
-              🅿️ <span className="hide-mobile">Cagnotte :</span> <strong>{gameState.freeParkingPot} €</strong>
+            <div className="hud-chip glass hide-mobile" style={{ color: '#fde68a' }}>
+              🅿️ Cagnotte : <strong>{gameState.freeParkingPot} €</strong>
             </div>
           )}
         </div>

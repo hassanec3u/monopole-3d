@@ -795,13 +795,24 @@ body,
     top: max(8px, env(safe-area-inset-top));
     left: 8px;
     right: 8px;
-    gap: 6px;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
+  .hud-topbar-group {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+
+  .hud-topbar .btn-sm {
+    padding: 6px 8px;
   }
 
   .hud-chip {
     padding: 6px 9px;
     font-size: 11.5px;
     border-radius: 10px;
+    white-space: nowrap;
   }
 
   .hud-players {

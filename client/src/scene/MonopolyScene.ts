@@ -347,7 +347,7 @@ export class MonopolyScene {
     if (state.status === 'playing' && prevState?.status !== 'playing') {
       const portrait = this.camera.aspect < 0.85;
       this.focusTarget = {
-        pos: portrait ? new THREE.Vector3(0, 21.5, 22.5) : new THREE.Vector3(0, 15.8, 17.6),
+        pos: portrait ? new THREE.Vector3(0, 24.5, 25.5) : new THREE.Vector3(0, 15.8, 17.6),
         look: new THREE.Vector3(0, 0.2, 0.4),
         alpha: 0,
       };
