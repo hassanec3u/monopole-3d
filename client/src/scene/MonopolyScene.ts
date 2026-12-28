@@ -103,9 +103,12 @@ export class MonopolyScene {
     const envTex = this.pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     this.scene.environment = envTex;
 
-    // Camera
-    const aspect = (container.clientWidth || window.innerWidth) / (container.clientHeight || window.innerHeight);
-    this.camera = new THREE.PerspectiveCamera(42, aspect, 0.1, 140);
+    // Camera (auto-widen FOV on portrait mobile screens so full 3D board fits cleanly)
+    const initW = container.clientWidth || window.innerWidth;
+    const initH = container.clientHeight || window.innerHeight;
+    const aspect = initW / initH;
+    const fov = aspect < 0.75 ? 58 : aspect < 1 ? 50 : 42;
+    this.camera = new THREE.PerspectiveCamera(fov, aspect, 0.1, 140);
     this.camera.position.set(13.5, 16.5, 16.5);
 
     // Controls
@@ -115,7 +118,11 @@ export class MonopolyScene {
     this.controls.maxPolarAngle = Math.PI / 2.15;
     this.controls.minPolarAngle = 0.12;
     this.controls.minDistance = 7.5;
-    this.controls.maxDistance = 32;
+    this.controls.maxDistance = 36;
+    this.controls.touches = {
+      ONE: THREE.TOUCH.ROTATE,
+      TWO: THREE.TOUCH.DOLLY_PAN,
+    };
     this.controls.target.set(0, 0.3, 0);
 
     // Lighting
@@ -338,8 +345,9 @@ export class MonopolyScene {
 
     // Smoothly frame the board right-side-up when transitioning into an active game
     if (state.status === 'playing' && prevState?.status !== 'playing') {
+      const portrait = this.camera.aspect < 0.85;
       this.focusTarget = {
-        pos: new THREE.Vector3(0, 15.8, 17.6),
+        pos: portrait ? new THREE.Vector3(0, 21.5, 22.5) : new THREE.Vector3(0, 15.8, 17.6),
         look: new THREE.Vector3(0, 0.2, 0.4),
         alpha: 0,
       };
@@ -630,7 +638,9 @@ export class MonopolyScene {
   private handleResize = (): void => {
     const w = this.container.clientWidth || window.innerWidth;
     const h = this.container.clientHeight || window.innerHeight;
-    this.camera.aspect = w / h;
+    const aspect = w / h;
+    this.camera.aspect = aspect;
+    this.camera.fov = aspect < 0.75 ? 58 : aspect < 1 ? 50 : 42;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
   };

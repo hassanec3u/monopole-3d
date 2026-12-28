@@ -93,7 +93,7 @@ export const TradeModal: React.FC<TradeModalProps> = ({
             </select>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+          <div className="trade-grid">
             {/* My Offer */}
             <div className="panel-box">
               <div style={{ fontWeight: 700, fontSize: 13, color: '#6ee7b7' }}>

@@ -72,7 +72,9 @@ export const GameHud: React.FC<GameHudProps> = ({
   onRestart,
 }) => {
   const [feedTab, setFeedTab] = useState<'log' | 'chat'>('log');
-  const [feedOpen, setFeedOpen] = useState(true);
+  const [feedOpen, setFeedOpen] = useState(
+    () => (typeof window !== 'undefined' ? window.innerWidth >= 900 : true),
+  );
   const [chatText, setChatText] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -123,7 +125,7 @@ export const GameHud: React.FC<GameHudProps> = ({
       {/* TOP BAR */}
       <div className="hud-topbar">
         <div className="hud-topbar-group">
-          <div className="hud-chip glass">
+          <div className="hud-chip glass hide-mobile">
             <span style={{ fontFamily: 'var(--font-display)', color: '#f5c451', fontWeight: 800 }}>
               MONOPOLE 3D
             </span>
@@ -133,12 +135,12 @@ export const GameHud: React.FC<GameHudProps> = ({
 
           <button className="hud-chip glass" style={{ cursor: 'pointer', color: '#f8fafc' }} onClick={copyRoom}>
             {copied ? <Check size={14} color="#6ee7b7" /> : <Copy size={14} color="#f5c451" />}
-            <span>{copied ? 'Lien copié !' : `Code ${gameState.roomCode}`}</span>
+            <span>{copied ? 'Copié !' : gameState.roomCode}</span>
           </button>
 
           {gameState.rules.freeParkingJackpot && (
             <div className="hud-chip glass" style={{ color: '#fde68a' }}>
-              🅿️ Cagnotte : <strong>{gameState.freeParkingPot} €</strong>
+              🅿️ <span className="hide-mobile">Cagnotte :</span> <strong>{gameState.freeParkingPot} €</strong>
             </div>
           )}
         </div>
@@ -155,10 +157,11 @@ export const GameHud: React.FC<GameHudProps> = ({
               <button
                 key={mode}
                 className={`btn btn-sm ${cameraMode === mode ? 'btn-gold' : ''}`}
-                style={{ border: 'none', padding: '5px 10px' }}
+                style={{ border: 'none', padding: '5px 8px' }}
                 onClick={() => onChangeCamera(mode)}
               >
-                {mode === 'follow' ? <Eye size={13} /> : <Camera size={13} />} {label}
+                {mode === 'follow' ? <Eye size={13} /> : <Camera size={13} />}
+                <span className="hide-mobile">{label}</span>
               </button>
             ))}
           </div>
